@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="wd::CoString">
+		<DisplayString Condition="_p == 0">[Co] L""</DisplayString>
+		<DisplayString Condition="_p != 0">[Co] {_p,su}</DisplayString>
+	</Type>
+	<Type Name="wd::StrView">
+		<Intrinsic Name="length" Expression="_len" />
+		<DisplayString Condition="_p == 0">[Vw] L""</DisplayString>
+		<DisplayString Condition="_p != 0">[Vw] {_p,su}</DisplayString>
+		<Expand>
+			<Item Name="[length]" ExcludeView="simple">length()</Item>
+			<ArrayItems>
+				<Size>_len</Size>
+				<ValuePointer>_p</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+
+	<Type Name="wd::ui::Button">
+		<DisplayString>Button {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::CheckBox">
+		<DisplayString>CheckBox {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::ComboBox">
+		<DisplayString>ComboBox {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::DateTimePicker">
+		<DisplayString>DateTimePicker {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::Edit">
+		<DisplayString>Edit {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::ListView">
+		<DisplayString>ListView {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::ProgressBar">
+		<DisplayString>ProgressBar {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::RadioButton">
+		<DisplayString>RadioButton {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::Static">
+		<DisplayString>Static {_ctrlId}</DisplayString>
+	</Type>
+	<Type Name="wd::ui::StatusBar">
+		<DisplayString>StatusBar {_ctrlId} ({_partsData.size()})</DisplayString>
+	</Type>
+</AutoVisualizer>

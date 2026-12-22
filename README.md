@@ -16,7 +16,7 @@ Add all .cpp files under your compilation tree, and include the single header fi
 
 Real-world examples:
 
-* [flac-lame-frontend](https://github.com/rodrigocfd/flac-lame-frontend/tree/cpp-v3)
+* [flac-lame-frontend](https://github.com/rodrigocfd/flac-lame-frontend)
 * [id3-fit](https://github.com/rodrigocfd/id3-padding-remover/tree/cpp-v4)
 
 ## License

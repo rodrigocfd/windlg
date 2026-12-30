@@ -394,6 +394,23 @@ const ListView& ListView::item_sel_all(bool doSelect) const {
 	return *this;
 }
 
+vector<ListView::Item> ListView::item_sel_iter_rev() const {
+	// Returns vector because LVNI_SELECTED | LVNI_PREVIOUS doesn't work.
+	vector<Item> items{};
+	items.reserve(item_sel_count());
+
+	const HWND hLv = hwnd();
+	int idx = -1;
+	for (;;) {
+		idx = ListView_GetNextItem(hLv, idx, LVNI_SELECTED);
+		if (idx == -1) break;
+		items.emplace_back(*this, idx);
+	}
+
+	std::reverse(items.begin(), items.end());
+	return items;
+}
+
 size_t ListView::item_sel_count() const {
 	return ListView_GetSelectedCount(hwnd());
 }

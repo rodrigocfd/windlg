@@ -194,13 +194,13 @@ namespace wd::ui {
 		[[nodiscard]] Item item_find_i(StrView text, int col = -1) const { return _raw_item_find(text, col, true); }
 		[[nodiscard]] Item item_focused() const;
 		[[nodiscard]] constexpr ItemIter item_iter() const               { return ItemIter{*this, LVNI_ALL}; }
-		[[nodiscard]] constexpr ItemIter item_iter_rev() const           { return ItemIter{*this, LVNI_ALL | LVNI_PREVIOUS}; }
+		[[nodiscard]] constexpr ItemIter item_iter_rev() const           { return ItemIter{*this, LVNI_PREVIOUS}; }
 		[[nodiscard]] Item item_last() const                             { return item(static_cast<int>(item_count()) - 1); }
 		ListView& item_remove_all();
 		ListView& item_remove_sel();
 		const ListView& item_sel_all(bool doSelect) const;
 		[[nodiscard]] constexpr ItemIter item_sel_iter() const           { return ItemIter{*this, LVNI_SELECTED}; }
-		[[nodiscard]] constexpr ItemIter item_sel_iter_rev() const       { return ItemIter{*this, LVNI_SELECTED | LVNI_PREVIOUS}; }
+		[[nodiscard]] std::vector<Item> item_sel_iter_rev() const;
 		[[nodiscard]] size_t item_sel_count() const;
 		ListView& item_sort(std::function<int(Item, Item)> cmpFun);
 

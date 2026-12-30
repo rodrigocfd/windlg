@@ -12,16 +12,16 @@ namespace wd {
 	template<typename F>
 	void run_new_thread(F &&fun) {
 		struct Context final {
-			F fun;
+			std::decay_t<F> fun;
 			static unsigned __stdcall entry_point(void *param) {
-				Context *pCtx = reinterpret_cast<Context*>(param);
+				Context *pCtx = static_cast<Context*>(param);
 				pCtx->fun();
 				delete pCtx;
 				return 0;
 			}
 		};
 
-		Context *pCtx = new Context{std::move(fun)};
+		Context *pCtx = new Context{std::forward<F>(fun)};
 		uintptr_t hThread = _beginthreadex(nullptr, 0, &Context::entry_point, pCtx, 0, nullptr);
 		if (!hThread) [[unlikely]] {
 			delete pCtx;

@@ -4,8 +4,8 @@
 #include <Uxtheme.h>
 #include <vsstyle.h>
 using std::expected;
-using std::function;
 using std::initializer_list;
+using std::move_only_function;
 using std::unexpected;
 using std::vector;
 using std::wstring_view;
@@ -18,7 +18,7 @@ using namespace wd::ui;
 #endif
 
 struct ThreadPack final {
-	function<void()> f;
+	move_only_function<void()> f;
 };
 
 wstring _wd_internal::get_wnd_text(HWND hWnd) {
@@ -198,7 +198,7 @@ void BaseDialog::enable_ctrls(bool doEnable, initializer_list<WORD> ctrlIds) con
 		EnableWindow(GetDlgItem(hwnd(), ctrlId), doEnable);
 }
 
-void BaseDialog::ui_thread(function<void()> f) const {
+void BaseDialog::ui_thread(move_only_function<void()> f) const {
 	auto pPack = new ThreadPack{std::move(f)};
 	SendMessageW(hwnd(), _wd_internal::WM_THREAD, _wd_internal::WM_THREAD, reinterpret_cast<LPARAM>(pPack));
 }
@@ -248,7 +248,7 @@ INT_PTR CALLBACK BaseDialog::_raw_dlg_proc(HWND hWnd, UINT msg, WPARAM wp, LPARA
 				break;
 			case _wd_internal::WM_DROPTARGET_DROP:
 				if (wp == _wd_internal::WM_DROPTARGET_DROP) [[likely]] {
-					auto pFiles = reinterpret_cast<const vector<wstring>*>(lp);
+					auto pFiles = reinterpret_cast<vector<wstring>*>(lp); // non-const, can be moved out
 					pSelf->on_drag_drop(*pFiles);
 					return TRUE;
 				}

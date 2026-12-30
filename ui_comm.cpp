@@ -419,7 +419,7 @@ HRESULT STDMETHODCALLTYPE DropTarget::Impl::DragEnter(IDataObject *pDataObj,
 
 	LRESULT bRet = SendMessageW(hParent,
 		_wd_internal::WM_DROPTARGET_ENTER, _wd_internal::WM_DROPTARGET_ENTER,
-		reinterpret_cast<LPARAM>(&filesCache));
+		reinterpret_cast<LPARAM>(&filesCache)); // caller receives const*
 	proceedDrop = bRet;
 	*pdwEffect = bRet ? DROPEFFECT_COPY : DROPEFFECT_NONE;
 	return S_OK;
@@ -438,7 +438,7 @@ HRESULT STDMETHODCALLTYPE DropTarget::Impl::Drop([[maybe_unused]] IDataObject *p
 	if (proceedDrop) {
 		SendMessageW(GetAncestor(hWndTarget, GA_ROOT),
 			_wd_internal::WM_DROPTARGET_DROP, _wd_internal::WM_DROPTARGET_DROP,
-			reinterpret_cast<LPARAM>(&filesCache));
+			reinterpret_cast<LPARAM>(&filesCache)); // caller receives non-const*
 	}
 
 	proceedDrop = false; // restore default

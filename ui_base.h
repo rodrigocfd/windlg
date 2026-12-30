@@ -75,7 +75,7 @@ namespace wd::ui {
 		virtual bool on_command(WORD id, WORD code)                        { (void)id; (void)code; return false; }
 		virtual void on_destroy()                                          { if (!_isModal) PostQuitMessage(0); }
 		virtual bool on_drag_enter(const std::vector<std::wstring> &files) { (void)files; return false; }
-		virtual void on_drag_drop(const std::vector<std::wstring> &files)  { (void)files; }
+		virtual void on_drag_drop(std::vector<std::wstring> &files)        { (void)files; }
 		virtual bool on_get_min_max_info(MINMAXINFO &mmi)                  { (void)mmi; return false; }
 		virtual bool on_init_dialog()                                      { return true; }
 		virtual void on_init_menu_popup(HMENU hMenu)                       { (void)hMenu; }
@@ -86,7 +86,7 @@ namespace wd::ui {
 		void enable_ctrls(bool doEnable, std::initializer_list<WORD> ctrlIds) const;
 
 		/// Runs the function in the original UI thread, synchronously. Useful to update the UI from a spawned thread.
-		void ui_thread(std::function<void()> f) const;
+		void ui_thread(std::move_only_function<void()> f) const;
 
 	private:
 		static INT_PTR CALLBACK _raw_dlg_proc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp);

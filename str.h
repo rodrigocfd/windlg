@@ -150,7 +150,7 @@ namespace wd::str {
 	[[nodiscard]] bool starts_with_i(StrView s, WCHAR ch);
 	[[nodiscard]] inline bool eq_i(StrView a, StrView b)               { return !cmp_i(a, b); }
 	[[nodiscard]] std::wstring fmt_bytes(ULONGLONG numBytes);
-	[[nodiscard]] std::wstring fmt_err(HRESULT errCode, bool prefixWithCode = false);
+	[[nodiscard]] std::wstring fmt_err(HRESULT errCode);
 	[[nodiscard]] std::expected<std::wstring, std::wstring> parse(std::span<const BYTE> blob);
 	std::wstring& remove_diacritics(std::wstring &s);
 	std::wstring& to_lower(std::wstring &s);

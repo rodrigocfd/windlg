@@ -199,7 +199,7 @@ const DirIter::Info* DirIter::next() {
 		if (_hFind == INVALID_HANDLE_VALUE) {
 			if (DWORD err = GetLastError(); err != ERROR_FILE_NOT_FOUND) [[unlikely]] {
 			#ifdef _DEBUG
-				dbg(L"FindFirstFile failed.\n" + str::fmt_err(err, true));
+				dbg(L"FindFirstFile failed.\n" + str::fmt_err(err));
 			#endif
 			}
 			reset();
@@ -209,7 +209,7 @@ const DirIter::Info* DirIter::next() {
 		if (BOOL ok = FindNextFileW(_hFind, &_wfd); !ok) {
 			if (DWORD err = GetLastError(); err != ERROR_NO_MORE_FILES) [[unlikely]] {
 			#ifdef _DEBUG
-				dbg(L"FindNextFile failed.\n" + str::fmt_err(err, true));
+				dbg(L"FindNextFile failed.\n" + str::fmt_err(err));
 			#endif
 			}
 			reset();
@@ -501,7 +501,7 @@ expected<vector<BYTE>, DWORD> file::read_bytes(StrView filePath) {
 expected<wstring, wstring> file::read_str(StrView filePath) {
 	auto bin = read_bytes(filePath);
 	if (!bin) [[unlikely]] {
-		return unexpected{str::fmt_err(bin.error(), true)};
+		return unexpected{str::fmt_err(bin.error())};
 	}
 	auto s = str::parse(*bin);
 	if (!s) [[unlikely]] {

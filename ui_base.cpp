@@ -33,7 +33,7 @@ wstring _wd_internal::get_wnd_text(HWND hWnd) {
 
 static void show_err_msg(const WCHAR *funcName, DWORD errCode) {
 	MessageBoxW(nullptr,
-		str::fmt(L"%s failed:\n%s", funcName, str::fmt_err(errCode, true)).c_str(),
+		str::fmt(L"%s failed:\n%s", funcName, str::fmt_err(errCode)).c_str(),
 		L"UI creation error", MB_ICONERROR);
 }
 

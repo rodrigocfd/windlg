@@ -110,7 +110,7 @@ wstring str::fmt_bytes(ULONGLONG numBytes) {
 	else                    return fmt(L"%.2f EB", static_cast<double>(numBytes) / EB);
 }
 
-wstring str::fmt_err(HRESULT errCode, bool prefixWithCode) {
+wstring str::fmt_err(HRESULT errCode) {
 	WCHAR *pBuf = nullptr;
 	const DWORD nChars = FormatMessageW(
 		FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
@@ -122,12 +122,9 @@ wstring str::fmt_err(HRESULT errCode, bool prefixWithCode) {
 	LocalFree(pBuf);
 	trim_right(errMsg, L"\r\n");
 
-	if (prefixWithCode) {
-		return (errCode > 0xffff)
-			? fmt(L"[0x%04x_%04x] %s", HIWORD(errCode), LOWORD(errCode), errMsg)
-			: fmt(L"[0x%04x %u] %s", errCode, errCode, errMsg);
-	}
-	return errMsg;
+	return (errCode > 0xffff)
+		? fmt(L"[0x%04x_%04x] %s", HIWORD(errCode), LOWORD(errCode), errMsg)
+		: fmt(L"[0x%04x %u] %s", errCode, errCode, errMsg);
 }
 
 enum class Encoding { unknown, ansi, win_1252, utf8, utf16_be, utf16_le, utf32_be, utf32_le, scsu, bocu1 };

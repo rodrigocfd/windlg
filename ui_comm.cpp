@@ -80,7 +80,7 @@ void ui::msg_about(const BaseDialog *pOwner, WORD iconId) {
 	auto exVer = VersionInfo::load();
 	if (!exVer) [[unlikely]] {
 		MessageBoxW(nullptr,
-			str::fmt(L"VersionInfo failed:\n%s", str::fmt_err(exVer.error(), true)).c_str(),
+			str::fmt(L"VersionInfo failed:\n%s", str::fmt_err(exVer.error())).c_str(),
 			L"Error", MB_ICONERROR);
 		return;
 	}
@@ -410,7 +410,7 @@ HRESULT STDMETHODCALLTYPE DropTarget::Impl::DragEnter(IDataObject *pDataObj,
 
 	auto resFilesList = get_drop_files(pDataObj);
 	if (!resFilesList) [[unlikely]] {
-		wstring err = str::fmt_err(resFilesList.error(), true);
+		wstring err = str::fmt_err(resFilesList.error());
 		wstring msg = str::fmt(L"IDropTarget failed to get files:\n%s", err);
 		MessageBoxW(hParent, msg.c_str(), L"IDropTarget failed", MB_ICONERROR);
 		return S_OK;

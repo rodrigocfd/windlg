@@ -45,7 +45,7 @@ namespace wd::ui {
 	};
 
 	/// Combo box control.
-	class ComboBox : public BaseNativeCtrl {
+	class ComboBox final : public BaseNativeCtrl {
 	public:
 		virtual ~ComboBox() = default;
 		constexpr ComboBox(const BaseDialog *pParent, WORD ctrlId) : BaseNativeCtrl{pParent, ctrlId} { }

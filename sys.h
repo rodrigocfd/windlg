@@ -10,6 +10,7 @@ namespace wd {
 
 	/// Spawns a new, detached thread with _beginthreadex(), and runs the lambda.
 	template<typename F>
+		requires std::invocable<F> && std::same_as<std::invoke_result_t<F>, void>
 	void run_new_thread(F &&fun) {
 		struct Context final {
 			std::decay_t<F> fun;

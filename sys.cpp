@@ -35,6 +35,55 @@ expected<DWORD, DWORD> wd::run_cmd_sync(StrView cmdLine) {
 	return exitCode;
 }
 
+expected<vector<BYTE>, wstring> wd::run_cmd_sync_out(StrView cmdLine) {
+	SECURITY_ATTRIBUTES sa{
+		.nLength = sizeof(SECURITY_ATTRIBUTES),
+		.bInheritHandle = TRUE,
+	};
+
+	HANDLE hRead = nullptr, hWrite = nullptr;
+	if (!CreatePipe(&hRead, &hWrite, &sa, 0)) [[unlikely]] {
+		return unexpected{L"CreatePipe failed:\n" + str::fmt_err(GetLastError())};
+	}
+
+	if (!SetHandleInformation(hRead, HANDLE_FLAG_INHERIT, 0)) [[unlikely]] {
+		CloseHandle(hRead);
+		CloseHandle(hWrite);
+		return unexpected{L"SetHandleInformation failed:\n" + str::fmt_err(GetLastError())};
+	}
+
+	STARTUPINFOW si{
+		.cb = sizeof(STARTUPINFOW),
+		.dwFlags = STARTF_USESTDHANDLES,
+		.hStdInput = GetStdHandle(STD_INPUT_HANDLE),
+		.hStdOutput = hWrite,
+		.hStdError = hWrite,
+	};
+	PROCESS_INFORMATION pi{};
+	wstring cmdLine2{cmdLine.sv()}; // https://devblogs.microsoft.com/oldnewthing/20090601-00/?p=18083
+
+	BOOL ok = CreateProcessW(nullptr, cmdLine2.data(), nullptr, nullptr,
+		TRUE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi);
+	DWORD err = GetLastError();
+	CloseHandle(hWrite);
+	if (!ok) [[unlikely]] {
+		CloseHandle(hRead);
+		return unexpected{L"SetHandleInformation failed:\n" + str::fmt_err(err)};
+	}
+
+	vector<BYTE> out{};
+	BYTE buffer[256] = {0};
+	DWORD bytesRead = 0;
+	while (ReadFile(hRead, buffer, sizeof(buffer), &bytesRead, nullptr) && bytesRead)
+		out.insert(out.end(), buffer, buffer + bytesRead);
+
+	CloseHandle(hRead);
+	WaitForSingleObject(pi.hProcess, INFINITE); // block the thread until the process finishes
+	CloseHandle(pi.hThread);
+	CloseHandle(pi.hProcess);
+	return out;
+}
+
 
 StopWatch::StopWatch()
 	: _freq{}, _t0{}

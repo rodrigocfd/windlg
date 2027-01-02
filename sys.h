@@ -8,6 +8,9 @@ namespace wd {
 	/// Calls CreateProcess() to run the command line synchronously.
 	std::expected<DWORD, DWORD> run_cmd_sync(StrView cmdLine);
 
+	/// Calls CreateProcess() to run the command line synchronously, returning stdout.
+	std::expected<std::vector<BYTE>, std::wstring> run_cmd_sync_out(StrView cmdLine);
+
 	/// Spawns a new, detached thread with _beginthreadex(), and runs the lambda.
 	template<typename F>
 		requires std::invocable<F> && std::same_as<std::invoke_result_t<F>, void>

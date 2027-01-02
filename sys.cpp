@@ -373,21 +373,19 @@ expected<void, wstring> IniFile::load(StrView iniPath) {
 	sections.clear();
 
 	Section curSection{};
-	str::SplitLine lines{std::move(*rawText)};
-
 	wstring lineBuf{};
-	while (const wstring *pLine = lines.next()) {
-		lineBuf = *pLine;
+	for (auto &&line : str::SplitLine{std::move(*rawText)}) {
+		lineBuf = line;
 		str::trim_spaces(lineBuf);
 		if (lineBuf.empty() || lineBuf[0] == L'#' || lineBuf[0] == L';')
 			continue; // skip blank and comment
 
-		if (lineBuf[0] == L'[' && pLine->back() == L']') { // [section] ?
+		if (lineBuf[0] == L'[' && lineBuf.back() == L']') { // [section] ?
 			if (!curSection.name.empty()) {
 				sections.emplace_back(std::move(curSection));
 				curSection = Section{};
 			}
-			curSection.name = pLine->substr(1, pLine->length() - 2); // begin new section
+			curSection.name = lineBuf.substr(1, lineBuf.length() - 2); // begin new section
 		} else if (!curSection.name.empty()) {
 			str::Split parts{std::move(lineBuf), L"="}; // assume well-formed
 			wstring key = *parts.next();
